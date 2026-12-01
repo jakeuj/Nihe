@@ -4,6 +4,7 @@ import { copyWithStatus, element, shareOrCopy } from './ui.js';
 
 const form = document.querySelector('#care-picker');
 const extraFieldset = document.querySelector('#extra-fieldset');
+const extraCount = document.querySelector('#extra-count');
 const lines = document.querySelector('#selection-lines');
 const empty = document.querySelector('#selection-empty');
 const total = document.querySelector('#selection-total');
@@ -25,6 +26,7 @@ function renderSelection() {
   const hasTreatment = Boolean(form.querySelector('input[name="treatment"]:checked'));
   extraFieldset.disabled = !hasTreatment;
   const items = selectedItems();
+  extraCount.textContent = items.length > 1 ? `（已選 ${items.length - 1} 項）` : '（選填）';
   lines.replaceChildren(...items.map(item => {
     const row = element('li');
     row.append(element('span', '', item.name), element('span', '', money(item.price)));
@@ -58,4 +60,5 @@ document.querySelector('#treatment-fieldset').disabled = false;
 renderSelection();
 document.querySelector('#selection-fallback').hidden = true;
 document.querySelector('.summary-panel').hidden = false;
+document.querySelector('.extra-disclosure').open = !window.matchMedia('(max-width: 44rem)').matches;
 shareButton.hidden = false;

@@ -80,10 +80,13 @@
               <div id="treatment-options" class="treatment-grid"><!-- catalog:treatments --></div>
             </fieldset>
             <div class="pairing">
-              <fieldset class="menu-fieldset" id="extra-fieldset" disabled>
-                <legend>想加做一點養護？</legend>
-                <div id="extra-options" class="extra-grid"><!-- catalog:extras --></div>
-              </fieldset>
+              <details class="extra-disclosure" open>
+                <summary>選擇加購<span id="extra-count">（選填）</span></summary>
+                <fieldset class="menu-fieldset" id="extra-fieldset" disabled>
+                  <legend class="sr-only">加購項目</legend>
+                  <div id="extra-options" class="extra-grid"><!-- catalog:extras --></div>
+                </fieldset>
+              </details>
               <section class="summary-panel" hidden aria-labelledby="summary-title">
                 <h3 id="summary-title">我的護理搭配</h3>
                 <p id="selection-empty">選好主護理後，這裡就會顯示你的搭配與金額。</p>
