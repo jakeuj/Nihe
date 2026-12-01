@@ -46,7 +46,17 @@
           <p class="demo-note">第一次來？<a href="#booking">看看怎麼預約</a></p>
         </div>
         <figure class="hero-photo">
-          <img src="/media/facial-care.webp" alt="暖金陽光下，閉上眼睛接受臉部養護的女性" fetchpriority="high" width="1448" height="1086">
+          <!-- sizes mirrors .wrap, the hero grid tracks and the photo's right margin. -->
+          <img
+            src="/media/facial-care.webp"
+            srcset="/media/facial-care-384.webp 384w,
+                    /media/facial-care-720.webp 720w,
+                    /media/facial-care-1080.webp 1080w,
+                    /media/facial-care.webp 1448w"
+            sizes="(max-width: 44rem) calc(100vw - clamp(2.5rem, 8vw, 6rem) - .6rem),
+                   calc((min(75rem, 100vw - clamp(2.5rem, 8vw, 6rem)) - clamp(2.25rem, 6vw, 6.25rem)) * 1.19 / 2.13 - .85rem)"
+            alt="暖金陽光下，閉上眼睛接受臉部養護的女性"
+            fetchpriority="high" width="1448" height="1086">
         </figure>
       </section>
 
