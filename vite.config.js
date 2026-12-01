@@ -1,8 +1,10 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { catalogHtml } from './build/catalog-html.js';
 
 export default defineConfig({
   base: '/Nihe/',
+  plugins: [catalogHtml()],
   build: {
     rolldownOptions: {
       input: {

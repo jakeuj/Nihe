@@ -7,6 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>店主工具｜Nihe</title>
     <link rel="icon" href="/media/nihe-icon.png" type="image/png" sizes="96x96">
+    <link rel="stylesheet" href="/src/styles.css">
     <script type="module" src="/src/studio.js"></script>
   </head>
   <body>
@@ -24,50 +25,54 @@
     </header>
 
     <main class="wrap workbench" id="main">
-      <div class="workbench-heading">
+      <header class="workbench-heading">
         <h1>店主工具</h1>
         <p class="section-lede">做一張護理推薦卡或活動卡，貼到 LINE 訊息或讓客人直接掃描。</p>
         <p class="line-note" id="draft-status">草稿儲存在此瀏覽器。請填寫可公開的內容。</p>
-      </div>
+      </header>
       <noscript><p>請啟用 JavaScript 使用卡片編輯與分享功能。</p></noscript>
       <div data-enhanced hidden>
-        <details class="reference-panel draft-backup" id="draft-backup">
-          <summary>草稿備份</summary>
-          <div class="draft-backup-body">
-            <p>備份連結含兩種草稿，請留作個人備份。換手機後，請用平常編輯草稿的瀏覽器開啟連結。</p>
-            <button type="button" class="button outline" id="export-drafts">匯出草稿連結</button>
-            <p id="backup-copy-status" class="status" role="status"></p>
-            <form id="draft-import">
-              <label for="backup-url">貼上備份連結</label>
-              <input id="backup-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" required>
-              <button type="submit" class="button outline">讀取備份連結</button>
-              <fieldset id="backup-confirm" hidden>
-                <legend>選擇要匯入的草稿</legend>
-                <div class="backup-choices">
-                  <label class="check-label"><input type="checkbox" name="draft-type" value="care">護理推薦卡</label>
-                  <label class="check-label"><input type="checkbox" name="draft-type" value="promo">活動卡</label>
-                </div>
-                <p class="line-note" id="backup-overwrite" aria-live="polite"></p>
-                <div class="button-row">
-                  <button type="button" class="button primary" id="confirm-backup">確定匯入</button>
-                  <button type="button" class="button outline" id="cancel-backup">取消匯入</button>
-                </div>
-              </fieldset>
-            </form>
-            <p id="backup-import-status" class="status" role="status"></p>
+        <div class="studio-toolbar">
+          <div class="mode-switch" role="group" aria-label="卡片類型">
+            <button type="button" class="button outline" data-mode="care" aria-pressed="true" aria-controls="care-form">護理推薦卡</button>
+            <button type="button" class="button outline" data-mode="promo" aria-pressed="false" aria-controls="promo-form">活動卡</button>
           </div>
-        </details>
-        <div class="mode-switch" role="group" aria-label="卡片類型">
-          <button type="button" class="button outline" data-mode="care" aria-pressed="true" aria-controls="care-form">護理推薦卡</button>
-          <button type="button" class="button outline" data-mode="promo" aria-pressed="false" aria-controls="promo-form">活動卡</button>
+          <details class="reference-panel draft-backup" id="draft-backup">
+            <summary>草稿備份</summary>
+            <div class="draft-backup-body">
+              <p>備份連結含兩種草稿，請留作個人備份。換手機後，請用平常編輯草稿的瀏覽器開啟連結。</p>
+              <button type="button" class="button outline" id="export-drafts">匯出草稿連結</button>
+              <p id="backup-copy-status" class="status" role="status"></p>
+              <form id="draft-import">
+                <label for="backup-url">貼上備份連結</label>
+                <input id="backup-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" required>
+                <button type="submit" class="button outline">讀取備份連結</button>
+                <fieldset id="backup-confirm" hidden>
+                  <legend>選擇要匯入的草稿</legend>
+                  <div class="backup-choices">
+                    <label class="check-label"><input type="checkbox" name="draft-type" value="care">護理推薦卡</label>
+                    <label class="check-label"><input type="checkbox" name="draft-type" value="promo">活動卡</label>
+                  </div>
+                  <p class="line-note" id="backup-overwrite" aria-live="polite"></p>
+                  <div class="button-row">
+                    <button type="button" class="button primary" id="confirm-backup">確定匯入</button>
+                    <button type="button" class="button outline" id="cancel-backup">取消匯入</button>
+                  </div>
+                </fieldset>
+              </form>
+              <p id="backup-import-status" class="status" role="status"></p>
+            </div>
+          </details>
         </div>
         <div class="workbench-grid">
           <div>
             <form id="care-form" class="editor-panel">
               <h2>搭配護理</h2>
-              <label for="care-treatment">主護理</label>
               <div class="editor-fields">
-                <select id="care-treatment" name="treatment" required></select>
+                <div>
+                  <label for="care-treatment">主護理</label>
+                  <select id="care-treatment" name="treatment" required></select>
+                </div>
                 <div>
                   <label for="treatment-price">主護理價格（NT$）</label>
                   <input id="treatment-price" name="price" type="number" min="0" max="99999" step="1" inputmode="numeric" required>
@@ -86,8 +91,10 @@
               <h2>編輯活動</h2>
               <label for="promo-title">活動名稱</label>
               <input id="promo-title" name="title" type="text" maxlength="24" required placeholder="例如：秋日保濕養護">
+              <p id="promo-title-error" class="field-error" hidden>請填寫活動名稱</p>
               <label for="promo-details">活動說明</label>
               <textarea id="promo-details" name="details" maxlength="100" rows="4" required placeholder="可寫適用服務、使用條件或參加方式。"></textarea>
+              <p id="promo-details-error" class="field-error" hidden>請填寫活動說明</p>
               <div class="editor-fields">
                 <div>
                   <label for="promo-price">優惠金額（NT$） <span class="label-note">選填</span></label>
@@ -103,9 +110,9 @@
 
             <details class="reference-panel">
               <summary>對照 DM 儲值金額</summary>
-              <table>
+              <table class="plan-table">
                 <thead><tr><th scope="col">儲值金額</th><th scope="col">贈送額</th><th scope="col">使用期限</th></tr></thead>
-                <tbody id="stored-value-reference"></tbody>
+                <tbody id="stored-value-reference"><!-- catalog:plans --></tbody>
               </table>
               <p class="line-note">期限內用完並續約贈保濕舒緩面膜一片；8,000 方案每次臉部養護加贈頭部鈦磁釋壓。</p>
             </details>
@@ -113,7 +120,7 @@
 
           <div class="preview-column">
             <h2 class="preview-label">顧客看到的卡片</h2>
-            <div id="live-preview" class="card-surface"></div>
+            <article id="live-preview" class="card-surface"></article>
             <p id="editor-status" class="status" role="status"></p>
             <section class="share-results" id="share-results" aria-labelledby="share-results-title" hidden>
               <h2 id="share-results-title">分享這張卡</h2>
@@ -122,11 +129,13 @@
                 <button type="button" class="button outline" id="copy-card-message">複製分享文案</button>
                 <a class="button outline" id="open-card" target="_blank" rel="noopener">開啟顧客版</a>
               </div>
-              <div class="card-qr-row">
+              <p id="card-share-status" class="status" role="status"></p>
+              <p id="card-qr-status" class="status" role="status"></p>
+              <button type="button" class="button outline" id="retry-card-qr" hidden>重試 QR Code</button>
+              <div class="card-qr-row" id="card-qr-result" hidden>
                 <canvas id="card-qr" aria-label="這張分享卡的 QR Code" role="img"></canvas>
                 <button type="button" class="button outline" id="download-card-qr">下載 QR Code</button>
               </div>
-              <p id="card-share-status" class="status" role="status"></p>
             </section>
           </div>
         </div>

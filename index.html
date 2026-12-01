@@ -19,6 +19,7 @@
     <meta property="og:image:alt" content="Nihe 客製化臉部養護的品牌分享封面">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/media/nihe-icon.png" type="image/png" sizes="96x96">
+    <link rel="stylesheet" href="/src/styles.css">
     <script type="module" src="/src/home.js"></script>
   </head>
   <body>
@@ -26,12 +27,12 @@
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="wordmark" href="%BASE_URL%" aria-label="Nihe 首頁">
-          <img src="/media/nihe-logo.png" alt="" width="720" height="196">
+          <img src="/media/nihe-logo-336.webp" alt="" width="336" height="91">
         </a>
         <nav aria-label="主要導覽">
           <a href="#treatments">護理與價目</a>
-          <a href="#booking">LINE 預約</a>
-          <a class="nav-share" href="#share">分享店卡</a>
+          <a href="#share">分享店卡</a>
+          <a class="nav-booking" href="#booking">LINE 預約</a>
         </nav>
       </div>
     </header>
@@ -43,21 +44,28 @@
           <h1 id="hero-title">客製化<span>臉部養護</span></h1>
           <p class="hero-text">最近臉頰乾乾的、T 字容易出油，或只是想做臉放鬆一下？從你今天最想照顧的地方開始。</p>
           <a class="button primary" href="#treatments">看看護理與價目</a>
-          <p class="demo-note">第一次來？<a href="#booking">看看怎麼預約</a></p>
+          <a class="hero-booking" href="#booking">第一次來怎麼預約</a>
         </div>
-        <figure class="hero-photo">
-          <!-- sizes mirrors .wrap, the hero grid tracks and the photo's right margin. -->
+        <picture class="hero-photo">
+          <!-- The cover photo occupies 58% of the spread, or its full width on mobile. -->
+          <source type="image/avif"
+            srcset="/media/facial-care-384.avif 384w,
+                    /media/facial-care-720.avif 720w,
+                    /media/facial-care-1080.avif 1080w,
+                    /media/facial-care.avif 1448w"
+            sizes="(max-width: 44rem) calc(100vw - 2 * clamp(1rem, 4vw, 3rem)),
+                   calc(min(80rem, 100vw - 2 * clamp(1rem, 4vw, 3rem)) * .58)">
           <img
             src="/media/facial-care.webp"
             srcset="/media/facial-care-384.webp 384w,
                     /media/facial-care-720.webp 720w,
                     /media/facial-care-1080.webp 1080w,
                     /media/facial-care.webp 1448w"
-            sizes="(max-width: 44rem) calc(100vw - clamp(2.5rem, 8vw, 6rem) - .6rem),
-                   calc((min(75rem, 100vw - clamp(2.5rem, 8vw, 6rem)) - clamp(2.25rem, 6vw, 6.25rem)) * 1.19 / 2.13 - .85rem)"
+            sizes="(max-width: 44rem) calc(100vw - 2 * clamp(1rem, 4vw, 3rem)),
+                   calc(min(80rem, 100vw - 2 * clamp(1rem, 4vw, 3rem)) * .58)"
             alt="暖金陽光下，閉上眼睛接受臉部養護的女性"
             fetchpriority="high" width="1448" height="1086">
-        </figure>
+        </picture>
       </section>
 
       <section class="menu-section" id="treatments" aria-labelledby="menu-title">
@@ -66,40 +74,52 @@
             <h2 id="menu-title">哪一款護理適合你？</h2>
             <p>先挑一款主護理，再看要不要多做一點清潔或舒壓。加購需和主護理一起預約。</p>
           </div>
-          <noscript><p>請啟用 JavaScript 查看護理價目與使用搭配工具。</p></noscript>
-          <div data-enhanced hidden>
-            <form id="care-picker" aria-label="搭配護理">
-              <fieldset class="menu-fieldset">
-                <legend class="sr-only">主護理</legend>
-                <div id="treatment-options" class="treatment-grid"></div>
+          <form id="care-picker" aria-label="搭配護理">
+            <fieldset class="menu-fieldset" id="treatment-fieldset" disabled>
+              <legend class="sr-only">主護理</legend>
+              <div id="treatment-options" class="treatment-grid"><!-- catalog:treatments --></div>
+            </fieldset>
+            <div class="pairing">
+              <fieldset class="menu-fieldset" id="extra-fieldset" disabled>
+                <legend>想加做一點養護？</legend>
+                <div id="extra-options" class="extra-grid"><!-- catalog:extras --></div>
               </fieldset>
-              <div class="pairing">
-                <fieldset class="menu-fieldset">
-                  <legend>想加做一點養護？</legend>
-                  <div id="extra-options" class="extra-grid"></div>
-                </fieldset>
-                <section class="summary-panel" aria-labelledby="summary-title">
-                  <h3 id="summary-title">我的護理搭配</h3>
-                  <p id="selection-empty">選好主護理後，這裡就會顯示你的搭配與金額。</p>
-                  <ul class="line-items" id="selection-lines" hidden></ul>
-                  <div class="total"><span>搭配金額</span><strong id="selection-total" aria-live="polite">—</strong></div>
-                  <button id="copy-selection" class="button primary" type="button" disabled>複製我的搭配</button>
-                  <p id="selection-status" class="status" aria-live="polite"></p>
-                </section>
-              </div>
-            </form>
-          </div>
+              <section class="summary-panel" hidden aria-labelledby="summary-title">
+                <h3 id="summary-title">我的護理搭配</h3>
+                <p id="selection-empty">選好主護理後，這裡就會顯示你的搭配與金額。</p>
+                <ul class="line-items" id="selection-lines" hidden></ul>
+                <div class="total" aria-live="polite" aria-atomic="true">
+                  <span>搭配金額</span> <strong id="selection-total">—</strong>
+                </div>
+                <div class="button-row">
+                  <a id="book-selection" class="button primary" hidden>用 LINE 詢問時段</a>
+                  <button id="copy-selection" class="button outline" type="button" disabled>複製我的搭配</button>
+                </div>
+                <p id="selection-status" class="status" aria-live="polite"></p>
+              </section>
+              <p id="selection-fallback">想確認適合的搭配？<a class="text-link" href="#booking">用 LINE 和 Nihe 聊聊</a></p>
+            </div>
+          </form>
         </div>
       </section>
 
       <section class="stored-section wrap" id="stored-value" aria-labelledby="stored-title">
         <figure class="stored-photo">
-          <img src="/media/spa-linen.webp" alt="陶瓷水碗、柔軟毛巾與金色枝葉" width="1200" height="800" loading="lazy">
+          <img
+            src="/media/spa-linen.webp"
+            srcset="/media/spa-linen-384.webp 384w,
+                    /media/spa-linen-720.webp 720w,
+                    /media/spa-linen.webp 1200w"
+            sizes="auto, (max-width: 44rem) calc(100vw - 2 * clamp(1rem, 4vw, 3rem)), min(38rem, 43vw)"
+            alt="陶瓷水碗、柔軟毛巾與金色枝葉" width="1200" height="800" loading="lazy">
         </figure>
         <div class="stored-content">
           <h2 id="stored-title">儲值優惠方案</h2>
           <p class="section-lede">做過覺得喜歡、想固定回來時，可以照自己的保養頻率挑一個方案。</p>
-          <ul class="plan-list" id="stored-plans"></ul>
+          <table class="plan-table" aria-labelledby="stored-title">
+            <thead><tr><th scope="col">儲值金額</th><th scope="col">贈送額</th><th scope="col">使用期限</th></tr></thead>
+            <tbody id="stored-plans"><!-- catalog:plans --></tbody>
+          </table>
           <p class="plan-note">想和朋友或家人一起來，儲值金也可以共用。</p>
           <div class="renewal">
             <h3>續約禮與方案回饋</h3>
@@ -120,11 +140,25 @@
         </div>
         <div class="about-portraits">
           <figure class="about-portrait about-portrait-featured">
-            <img src="/media/nihe-owner-illustration.webp" alt="暖色彩鉛插畫中，一位女性閉著眼微笑，在臉旁比出 V 字手勢" width="960" height="1200" loading="lazy">
+            <img
+              src="/media/nihe-owner-illustration.webp"
+              srcset="/media/nihe-owner-illustration-240.webp 240w,
+                      /media/nihe-owner-illustration-480.webp 480w,
+                      /media/nihe-owner-illustration-720.webp 720w,
+                      /media/nihe-owner-illustration.webp 960w"
+              sizes="auto, (max-width: 44rem) min(21.5rem, 56vw), min(21.5rem, 32vw)"
+              alt="暖色彩鉛插畫中，一位女性閉著眼微笑，在臉旁比出 V 字手勢" width="960" height="1200" loading="lazy">
             <figcaption>插畫裡的 Nihe</figcaption>
           </figure>
           <figure class="about-portrait">
-            <img src="/media/nihe-owner.webp" alt="一位綁著低髮髻的女性背對畫面，在暖色窗光下整理毛巾" width="960" height="1200" loading="lazy">
+            <img
+              src="/media/nihe-owner.webp"
+              srcset="/media/nihe-owner-160.webp 160w,
+                      /media/nihe-owner-320.webp 320w,
+                      /media/nihe-owner-480.webp 480w,
+                      /media/nihe-owner.webp 960w"
+              sizes="auto, (max-width: 44rem) min(13rem, 34vw), min(13rem, 20vw)"
+              alt="一位綁著低髮髻的女性背對畫面，在暖色窗光下整理毛巾" width="960" height="1200" loading="lazy">
             <figcaption>備好毛巾，等你來</figcaption>
           </figure>
         </div>
@@ -135,6 +169,7 @@
           <div>
             <h2 id="booking-title">和 Nihe 約個時間</h2>
             <p class="section-lede">工作室採預約制，想來做臉，先在 LINE 和我確認時段再過來。</p>
+            <a class="button primary" href="https://line.me/R/ti/p/@695nodop" target="_blank" rel="noopener">加入 LINE 好友</a>
             <div class="booking-notes">
               <h3>店址</h3>
               <p>台中市東區十甲路396號</p>
@@ -164,7 +199,6 @@
               <img src="/media/nihe-line-qr.png" alt="Nihe 的 LINE 官方帳號 QR Code" width="600" height="600" loading="lazy">
             </a>
             <p>LINE ID <strong class="line-id">@695nodop</strong></p>
-            <a class="button primary" href="https://line.me/R/ti/p/@695nodop" target="_blank" rel="noopener">加入 LINE 好友</a>
           </div>
         </div>
       </section>
@@ -189,7 +223,7 @@
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <a class="wordmark small" href="%BASE_URL%" aria-label="Nihe 首頁">
-          <img src="/media/nihe-logo.png" alt="" width="720" height="196" loading="lazy">
+          <img src="/media/nihe-logo-336.webp" alt="" width="336" height="91" loading="lazy">
         </a>
         <p>客製化臉部養護</p>
       </div>

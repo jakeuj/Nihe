@@ -5,11 +5,12 @@ export function element(tag, className, text) {
   return node;
 }
 
-export async function copyWithStatus(text, status, confirmation) {
+export async function copyWithStatus(text, status, confirmation, isCurrent = () => true) {
   try {
     await navigator.clipboard.writeText(text);
-    status.textContent = confirmation;
+    if (isCurrent()) status.textContent = confirmation;
   } catch {
+    if (!isCurrent()) return;
     const field = element('textarea', 'manual-copy');
     field.readOnly = true;
     field.value = text;

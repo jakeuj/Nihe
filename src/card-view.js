@@ -40,7 +40,13 @@ function renderPromo(card) {
 
 export function renderCard(container, card, heading = 'h2') {
   const title = element(heading, 'card-title', cardTitle(card));
-  const label = element('p', 'card-brand', 'Nihe · ' + (card.type === 'care' ? '護理推薦卡' : '活動卡'));
+  const label = element('header', 'card-brand');
+  const logo = element('img');
+  logo.src = import.meta.env.BASE_URL + 'media/nihe-logo.png';
+  logo.alt = 'Nihe';
+  logo.width = 720;
+  logo.height = 196;
+  label.append(logo, element('span', '', card.type === 'care' ? '護理推薦卡' : '活動卡'));
   const body = card.type === 'care' ? renderCare(card) : renderPromo(card);
   const note = element('p', 'card-note', '展示版 · 卡片內容由連結製作者提供');
   container.replaceChildren(label, title, ...body, note);

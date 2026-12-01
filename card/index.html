@@ -14,9 +14,10 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/media/nihe-icon.png" type="image/png" sizes="96x96">
+    <link rel="stylesheet" href="/src/styles.css">
     <script type="module" src="/src/shared-card.js"></script>
   </head>
-  <body>
+  <body class="card-page">
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="wordmark" href="%BASE_URL%" aria-label="Nihe 首頁">
@@ -31,7 +32,8 @@
         <p class="section-lede">請開啟完整的卡片連結。若卡片未顯示，可回首頁查看護理。</p>
       </article>
       <div class="public-card-actions button-row">
-        <a class="button primary" href="%BASE_URL%#treatments">回首頁看護理</a>
+        <a id="book-card" class="button primary" hidden>用 LINE 詢問時段</a>
+        <a class="button outline" href="%BASE_URL%#treatments">查看其他護理</a>
         <button class="button outline" type="button" id="share-card" hidden>分享這張卡</button>
       </div>
       <p id="share-status" class="status" role="status"></p>

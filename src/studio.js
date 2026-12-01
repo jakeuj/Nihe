@@ -1,8 +1,6 @@
-import './styles.css';
-import QRCode from 'qrcode';
 import { renderCard } from './card-view.js';
 import { createCardLink, decodeCard, maxPrice, shareMessage } from './cards.js';
-import { extras, homeUrl, money, storedValue, treatments } from './catalog.js';
+import { extras, homeUrl, treatments } from './catalog.js';
 import { setupDraftBackup } from './draft-backup.js';
 import { readDrafts, saveDrafts } from './drafts.js';
 import { copyWithStatus, element } from './ui.js';
@@ -19,6 +17,10 @@ const livePreview = document.querySelector('#live-preview');
 const editorStatus = document.querySelector('#editor-status');
 const shareStatus = document.querySelector('#card-share-status');
 const shareResults = document.querySelector('#share-results');
+const copyLink = document.querySelector('#copy-card-link');
+const qrResult = document.querySelector('#card-qr-result');
+const qrStatus = document.querySelector('#card-qr-status');
+const retryQr = document.querySelector('#retry-card-qr');
 const openCard = document.querySelector('#open-card');
 const modeButtons = [...document.querySelectorAll('[data-mode]')];
 const destination = new URL(import.meta.env.BASE_URL + 'card/', location.origin);
@@ -82,6 +84,27 @@ for (const item of treatments) {
 const extraFields = extras.map(extraRow);
 document.querySelector('#editor-extras').append(...extraFields.map(field => field.row));
 
+const promoTextFields = [promoFields.namedItem('title'), promoFields.namedItem('details')];
+
+function validatePromoText(field, revealError) {
+  const error = document.getElementById(field.id + '-error');
+  const missing = !field.value.trim();
+  field.setCustomValidity(missing ? error.textContent : '');
+  error.hidden = !(revealError && missing);
+  if (error.hidden) {
+    field.removeAttribute('aria-invalid');
+    field.removeAttribute('aria-describedby');
+  } else {
+    field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', error.id);
+  }
+}
+
+for (const field of promoTextFields) {
+  field.addEventListener('invalid', () => validatePromoText(field, true));
+  field.addEventListener('input', () => validatePromoText(field, field.hasAttribute('aria-invalid')));
+}
+
 function applyDraft(type, draft) {
   if (type === 'care') {
     const treatment = treatments.find(item => item.id === draft.treatment) ?? treatments[0];
@@ -99,6 +122,7 @@ function applyDraft(type, draft) {
   for (const field of ['title', 'details', 'price', 'until']) {
     promoFields.namedItem(field).value = savedInput(draft[field]);
   }
+  for (const field of promoTextFields) validatePromoText(field, false);
 }
 
 let savedDrafts = { care: {}, promo: {} };
@@ -110,12 +134,6 @@ try {
 for (const type of Object.keys(forms)) {
   applyDraft(type, savedDrafts[type]);
 }
-for (const plan of storedValue) {
-  const row = element('tr');
-  row.append(element('td', '', money(plan.amount)), element('td', '', money(plan.bonus)), element('td', '', plan.months + ' 個月'));
-  document.querySelector('#stored-value-reference').append(row);
-}
-
 function draftCard() {
   if (mode === 'care') {
     const treatment = treatments.find(item => item.id === treatmentSelect.value);
@@ -149,15 +167,40 @@ function refreshPreview() {
   editorStatus.textContent = '';
   shareStatus.textContent = '';
 
-  const card = draftCard();
-  if (forms[mode].matches(':invalid') || (mode === 'promo' && (!card.title || !card.details))) {
+  if (forms[mode].matches(':invalid')) {
     livePreview.replaceChildren(
       element('p', 'card-brand', 'Nihe'),
       element('p', 'section-lede', '填妥欄位後，即可查看卡片。'),
     );
     return;
   }
-  renderCard(livePreview, card);
+  renderCard(livePreview, draftCard());
+}
+
+async function prepareQr(url, request) {
+  qrResult.hidden = true;
+  retryQr.hidden = true;
+  qrStatus.textContent = '正在準備 QR Code。';
+  try {
+    const { default: QRCode } = await import('qrcode');
+    if (request !== shareVersion) return;
+    const canvas = await QRCode.toCanvas(url, { errorCorrectionLevel: 'M', margin: 4, scale: 12 });
+    if (request !== shareVersion) return;
+    // Keep the full-resolution bitmap for download and let CSS size the preview.
+    canvas.style.removeProperty('width');
+    canvas.style.removeProperty('height');
+    canvas.id = 'card-qr';
+    canvas.setAttribute('aria-label', '這張分享卡的 QR Code');
+    canvas.setAttribute('role', 'img');
+    document.querySelector('#card-qr').replaceWith(canvas);
+    shared.canvas = canvas;
+    qrResult.hidden = false;
+    qrStatus.textContent = '';
+  } catch {
+    if (request !== shareVersion) return;
+    qrStatus.textContent = 'QR Code 未能產生，仍可複製連結。';
+    retryQr.hidden = false;
+  }
 }
 
 for (const [type, form] of Object.entries(forms)) {
@@ -173,7 +216,7 @@ for (const [type, form] of Object.entries(forms)) {
     refreshPreview();
   });
 
-  form.addEventListener('submit', async event => {
+  form.addEventListener('submit', event => {
     event.preventDefault();
     saveDraft(type);
     const request = ++shareVersion;
@@ -183,23 +226,13 @@ for (const [type, form] of Object.entries(forms)) {
     try {
       const url = createCardLink(card, destination);
       const snapshot = decodeCard(new URL(url).hash);
-      const canvas = await QRCode.toCanvas(url, {
-        errorCorrectionLevel: 'M',
-        margin: 4,
-        scale: 12,
-      });
-      if (request !== shareVersion) return;
-
-      canvas.id = 'card-qr';
-      canvas.setAttribute('aria-label', '這張分享卡的 QR Code');
-      canvas.setAttribute('role', 'img');
-      document.querySelector('#card-qr').replaceWith(canvas);
-      shared = { url, snapshot, canvas };
+      shared = { url, snapshot, canvas: null };
       openCard.href = url;
       shareResults.hidden = false;
+      copyLink.focus();
+      void prepareQr(url, request);
       editorStatus.textContent = '分享卡已產生。';
     } catch (error) {
-      if (request !== shareVersion) return;
 
       shared = null;
       shareResults.hidden = true;
@@ -223,14 +256,22 @@ for (const button of modeButtons) {
   });
 }
 
-document.querySelector('#copy-card-link').addEventListener('click', () => {
-  if (shared) void copyWithStatus(shared.url, shareStatus, '已複製分享連結。');
+retryQr.addEventListener('click', () => {
+  if (!shared) return;
+  copyLink.focus();
+  void prepareQr(shared.url, ++shareVersion);
+});
+
+copyLink.addEventListener('click', () => {
+  const card = shared;
+  if (card) void copyWithStatus(card.url, shareStatus, '已複製分享連結。', () => card === shared);
 });
 document.querySelector('#copy-card-message').addEventListener('click', () => {
-  if (shared) void copyWithStatus(shareMessage(shared.snapshot, shared.url), shareStatus, '已複製分享文案。');
+  const card = shared;
+  if (card) void copyWithStatus(shareMessage(card.snapshot, card.url), shareStatus, '已複製分享文案。', () => card === shared);
 });
 document.querySelector('#download-card-qr').addEventListener('click', () => {
-  if (!shared) return;
+  if (!shared?.canvas) return;
   const link = element('a');
   link.href = shared.canvas.toDataURL('image/png');
   link.download = 'Nihe-分享卡-QR.png';
