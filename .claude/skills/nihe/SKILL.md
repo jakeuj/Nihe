@@ -39,11 +39,23 @@ Vite 靜態網站，推到 `main` 後由 GitHub Actions 建置並發布到 https
 
 路徑寫法：`<img src>` 用 `/media/...`（Vite 會加上 base）；`<a href>` 要用 `%BASE_URL%media/...`，否則部署後會少 `/Nihe/`。
 
-LINE QR 是用專案內的 `qrcode` 套件產生，換帳號時重產：
+## 更換 LINE 官方帳號
 
-```js
-QRCode.toFile('public/media/nihe-line-qr.png', 'https://line.me/R/ti/p/@695nodop', { width: 600, margin: 2 });
+1. 在 `index.html` 更新 QR 圖外層連結（`a.line-qr`）、「加入 LINE 好友」按鈕的 `href`，以及顯示給顧客的 `.line-id`。
+2. 在 `src/studio.js` 更新 `promotionUrls.line`，店主工具的「複製 LINE 連結」從這裡取值。
+3. 將新帳號的完整加入好友網址設為 shell 變數 `LINE_URL`，在專案根目錄用已安裝的 `qrcode` 重產首頁與店主工具共用的圖片。
+
+```sh
+./node_modules/.bin/qrcode --width 600 --qzone 2 -o public/media/nihe-line-qr.png "${LINE_URL:?請先設定新帳號的完整加入好友網址}"
 ```
+
+在預覽中點首頁 QR 圖與加入好友按鈕、掃描 QR 圖，再貼上店主工具複製的連結。四個入口都應開啟頁面所列的新帳號。
+
+## 更換顧客頁網域
+
+- 更新 `src/catalog.js` 的 `homeUrl`。首頁分享與店主工具複製店卡連結都取用這個值。
+- 在 `index.html` 更新 canonical、`og:url`、`og:image` 與店卡 QR 圖外層連結（`a.shop-qr`）。同步更新 `card/index.html` 的 `og:image` 與 README 的顧客頁連結。
+- 用新顧客頁網址重產 `public/media/nihe-qr.png`。在預覽中點首頁店卡 QR 圖，再掃描下載的圖片，兩者都應開啟新的顧客頁。
 
 ## 上線前清單
 
@@ -51,7 +63,6 @@ QRCode.toFile('public/media/nihe-line-qr.png', 'https://line.me/R/ti/p/@695nodop
 
 - `index.html`、`card/index.html` 移除 `noindex`；`studio/index.html` 保持 `noindex, nofollow`。
 - `src/card-view.js` 卡片底部移除「展示版」。
-- 換網域時一併更新 `src/catalog.js` 的 `homeUrl`、`index.html` 的 canonical 與 `og:*`、`card/index.html` 的 `og:image`，並重產 `public/media/nihe-qr.png`（顧客頁 QR）。
 
 ## 給店主的 LINE 訊息
 
