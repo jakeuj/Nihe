@@ -1,6 +1,6 @@
 # Nihe 網站交接指南
 
-給 Muse、ChatGPT（Codex）、Claude Code 和其他協助店主的 AI。目標是讓店主用自己的 GitHub 帳號管理、發布 Nihe，日後直接用白話提出修改。原作者要轉傳的[兩則 LINE 訊息](#line)在文末。
+給 Muse、ChatGPT（Codex）、Claude Code 和其他協助店主的 AI。目標是讓店主用自己的 GitHub 帳號管理、發布 Nihe，日後直接用白話提出修改。原作者要轉傳的 [LINE 訊息](#line)在文末。
 
 ## AI 先讀這裡
 
@@ -79,25 +79,20 @@ node --input-type=module -e "import QRCode from 'qrcode'; import { homeUrl } fro
 
 <a id="line"></a>
 
-## 原作者傳給店主的兩則 LINE 訊息
-
-第一則給店主看。
+## 原作者傳給店主的 LINE 訊息
 
 ```text
 Nihe 的網站交接準備好了 🌿
-你可以把網站複製到自己的帳號，以後想改價格、文字或照片，直接跟 AI 說就好。
+接手後想改價格、文字或照片，直接跟 AI 說就好。
 
-建議用電腦，準備一個收得到信的 Email。把我下一則訊息貼給你習慣用的 Muse、ChatGPT 或 Claude，選一個就好。還沒用過的話，可以從 https://muse.ai 開始。
+建議用電腦，準備一個收得到信的 Email。把這整則訊息複製貼給 ChatGPT、Claude 或 Muse，選一個就好。還沒用過的話，可以從 https://muse.ai 開始。
 
-AI 會一步一步帶你做，做完就回「好了」。密碼和驗證碼自己輸入，別貼給 AI。看到修改確認單，先看過再按合併。
-```
+每做完一步就回「好了」。密碼和驗證碼自己輸入，別貼給 AI。看到修改確認單，先看過再按合併。
 
-第二則整段貼給 AI，不用先填資料。
-
-```text
-我要接手 Nihe 網站，請先讀這份交接指南。
+【給 AI 的任務】
+請先讀這份交接指南，帶我用自己的帳號接手 Nihe 網站。
 https://raw.githubusercontent.com/jakeuj/Nihe/main/.claude/skills/nihe/HANDOFF.md
-請從還沒完成的步驟開始，只問我缺少的資料。若連結打不開，請讀專案裡的 HANDOFF.md 或教我上傳。
+請用繁體中文，從還沒完成的步驟開始，一次教我一步，只問還缺的資料。若連結打不開，請讀專案裡的 HANDOFF.md 或教我上傳。
 ```
 
 ## 原作者收尾

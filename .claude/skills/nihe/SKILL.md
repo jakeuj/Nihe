@@ -60,7 +60,7 @@ Vite 靜態網站，推到 `main` 後由 GitHub Actions 建置並發布到 https
 
 ## 交接給新的維護者
 
-店主接手或換 AI 時，先讀 [HANDOFF.md](HANDOFF.md)，核對店主的專案、目前進度和寫入權限，只補缺少的步驟。給店主的[兩則 LINE 訊息](HANDOFF.md#line)可直接複製，第二則會請 AI 讀取完整指南。
+店主接手或換 AI 時，先讀 [HANDOFF.md](HANDOFF.md)，核對店主的專案、目前進度和寫入權限，只補缺少的步驟。把 [LINE 訊息](HANDOFF.md#line)整則傳給店主，讓她直接複製貼給 AI，不用拆段或填資料。
 
 ## 上線前清單
 
