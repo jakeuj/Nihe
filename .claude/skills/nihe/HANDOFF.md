@@ -1,17 +1,56 @@
 # 交接給新的維護者
 
-新維護者 fork `jakeuj/Nihe`，用自己的 GitHub Pages 發布，之後靠自己的 AI 代理修改網站。把下面的交接 prompt 整段交給對方，由對方貼給自己的 AI。
+新維護者 fork `jakeuj/Nihe`，用自己的 GitHub Pages 發布。把下面兩個文字區塊依序傳給對方，第一則給本人看，第二則讓對方貼給 AI。
 
 ## 選哪個 AI（2026-12 查證）
 
 - **Meta Muse**：實測可行（2026-12-26）。授權 Muse 的 GitHub App 之後，它在 repo 開分支、commit 並開出 Pull Request（`jakeuj/Nihe` 的 PR 1，只改 README 一行）。台灣已開放，介面是繁體中文，免費版每週有用量上限。要跑測試與建置的較大修改還沒試過。
-- **Codex（ChatGPT 付費方案）、Jules（Google）**：官方文件載明可連 GitHub、挑 repo、改完開 Pull Request，沒有實測。
+- **ChatGPT** 可以[看截圖](https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq)、解釋操作和錯誤訊息。只問操作時不用連 GitHub。ChatGPT 的 [GitHub 連接功能](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt)只能讀取內容，改檔時走第二則訊息裡「不能」的流程。
+- **[Codex](https://learn.chatgpt.com/docs/cloud)、Jules（Google）**：官方文件載明可連 GitHub、挑 repo、改完開 Pull Request，沒有實測。
 - **Gemini 任務**：實測做不到（2026-12-26）。任務模式的連接器連不到 GitHub repo 去修改，官方列出的連接服務裡也沒有 GitHub。Google 這邊要改用 Jules。
 - **只能聊天的 AI**：走 prompt 裡「不能」的那條路，由新維護者在 GitHub 網頁上貼修改。
 
 能直接改 repo 的 AI，新維護者只要看過 Pull Request 再按 Merge。
 
-## 交接 prompt
+## 第一則，傳給店主的 LINE 訊息
+
+```text
+網站交接的東西我都準備好了 🌿
+
+網站檔案已經公開了，你可以複製一份到自己的帳號，以後就能自己管理網站。我下一則會傳完整的交接說明給你。
+
+【可以找誰幫忙】
+・我實際測過 Muse（Meta 出的 AI 助理，就是 FB、IG 那家），連上 GitHub 後，它可以直接幫你改網站。
+・如果你平常有用 ChatGPT（GPT），也可以把下一則訊息整段貼給它，請它用白話一步一步帶你做。看不懂英文按鈕、遇到錯誤，或想知道 Muse 改了什麼，都可以截圖問它。
+・只想問操作，不用把 GitHub 連給 ChatGPT。想讓 AI 直接幫你改網站，建議用我測過的 Muse。
+
+【先準備】
+・建議用電腦，手機來回切換畫面容易迷路。
+・準備一個收得到信的 Email，註冊時會用到。
+・先想好 GitHub 帳號名稱。GitHub 是放網站檔案的地方，帳號會變成網址的一部分，之後改起來比較麻煩。
+・第一次設定步驟比較多，找個有空的時間，先抓半小時慢慢做。
+
+【怎麼開始】
+1. 用電腦開 https://muse.ai ，或在 App Store、Google Play 搜尋「Muse」。如果習慣用 ChatGPT，也可以直接開 https://chatgpt.com 。
+2. 把我下一則訊息整段複製，貼給你選的 AI。
+3. 它會帶你註冊 GitHub、複製網站、把網站上線。每做完一步就回它「好了」。
+4. 如果用 Muse，等網站複製到你的帳號後，再連結 GitHub。先同意授權，再勾選你帳號底下的「Nihe」這一個儲存庫。⚠️ 第二步最容易漏！如果 Muse 說沒權限，先回去看有沒有勾到，不用從頭來。
+
+【做完之後】
+・你會有自己的網址，長得像 https://你的帳號.github.io/Nihe/
+・以後想改價格、文字、照片，直接跟 Muse 說就好。過程中會跳出幾次確認卡，看清楚是你帳號底下的 Nihe、內容也對，再按同意。
+・Muse 改好會給你一張「修改確認單」（Pull Request）。到 GitHub 看過沒問題再按 Merge（合併），幾分鐘後網站就會更新。不確定就先別按，可以截圖問我或 ChatGPT。
+・如果用 ChatGPT，它可以告訴你要開哪個檔案、把哪一段換成什麼，你再照著做，自己按儲存。
+
+【卡住時可以這樣問 GPT】
+「我正在用 GitHub 設定 Nihe 的網站，現在看到這個畫面。這一步是在做什麼？下一個要按哪個英文按鈕？請用繁體中文，一次只教我一步。」
+
+【要留意】
+・登入前先確認是官方網站。密碼、驗證碼和復原碼都自己保管，不要貼給任何 AI。傳截圖前也記得遮住這些資料和個資。
+・Muse 免費版有用量上限，用完可以等額度重置，再決定要不要付費。
+```
+
+## 第二則，貼給 AI 的交接 prompt
 
 ```text
 我要接手維護一個店家網站，之後都由我自己（搭配你）修改和發布，不再透過原作者。
@@ -26,7 +65,7 @@ GitHub 畫面是英文，請寫出按鈕上的英文原文，後面附中文意�
 
 【你先做的事】
 1. 讀 README.md 和 .claude/skills/nihe/SKILL.md。後者是這個網站的維護守則：內容以什麼為準、哪個檔案放什麼、換 LINE 帳號和換網址的清單、開放搜尋前的清單。之後每次修改都照它做。
-   讀不到 repo 的話，改讀 https://raw.githubusercontent.com/jakeuj/Nihe/main/ 加上檔案路徑。
+   讀不到 repo 的話，改讀 https://raw.githubusercontent.com/jakeuj/Nihe/main/ 加上檔案路徑。若你無法開啟網頁，請給我完整連結，教我把需要的段落貼給你。
 2. 如實告訴我：你現在能不能直接讀寫我的 GitHub repo。
    - 能：連 GitHub 時只授權 Nihe 這一個 repo。fork 完成後，先開一個只改 README 一個字的 Pull Request 證明給我看；之後你改好開 Pull Request，我按 Merge。
    - 不能：之後你告訴我開哪個檔案，給我成對的「找到這段」「換成這段」，一次一個檔案，我在 GitHub 網頁按鉛筆圖示編輯後存到 main。
