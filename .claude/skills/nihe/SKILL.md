@@ -1,11 +1,11 @@
 ---
 name: nihe
-description: Nihe 客製化臉部養護網站（jakeuj.com/Nihe）的內容來源、店主決定與維護流程。Use when changing Nihe prices, treatments, add-ons, stored-value plans, booking info (hours, address, payment, rules), the LINE contact, share cards or 店主工具, preparing go-live, or drafting a LINE message to the owner.
+description: Nihe 客製化臉部養護網站（jakeuj.com/Nihe）的內容來源、店主決定與維護流程。Use when changing Nihe prices, treatments, add-ons, stored-value plans, booking info (hours, address, payment, rules), the LINE contact, share cards or 店主工具, the site URL or nihe.jakeuj.com short link, preparing go-live, recovering a failed Pages deploy, handing the site to a new maintainer, or drafting a LINE message to the owner.
 ---
 
 # Nihe
 
-Vite 靜態網站，推到 `main` 後由 GitHub Actions 建置並發布到 https://jakeuj.com/Nihe/ 。檔案分工見 [README.md](../../../README.md)：價目在 `src/catalog.js`，其餘文案在 `index.html`。店主在對話與文案裡稱為「Nihe」。
+Vite 靜態網站，推到 `main` 後由 GitHub Actions 建置並發布到 https://jakeuj.com/Nihe/ ，短網址 `nihe.jakeuj.com` 會轉到這裡。檔案分工見 [README.md](../../../README.md)：價目在 `src/catalog.js`，其餘文案在 `index.html`。店主在對話與文案裡稱為「Nihe」。
 
 ## 資訊來源
 
@@ -35,7 +35,7 @@ Vite 靜態網站，推到 `main` 後由 GitHub Actions 建置並發布到 https
 1. 依上面的來源與決定修改；新的店主決定同步寫進「店主已決定」並更新日期。
 2. `npm test` 與 `npm run build` 都通過。
 3. 用 `.claude/launch.json` 的 `nihe-dev` 開預覽，網址是 `http://localhost:5173/Nihe/`。手機寬度 375px 時 `document.documentElement.scrollWidth` 等於 `innerWidth`；瀏覽器窗格的手機截圖常被裁切，以量測結果為準。
-4. 使用者同意後 commit、push `main`，等 Pages workflow 成功，再用 `curl` 確認線上頁面出現新內容。
+4. 使用者同意後 commit、push `main`，等 Pages workflow 成功，再用 `curl` 確認線上頁面出現新內容。deploy 回報找不到、或找到多個 `github-pages` artifact 時，用 `gh workflow run pages.yml` 開一個全新的 run；重跑同一個 run 會累積同名 artifact 而再次失敗。
 
 路徑寫法：`<img src>` 用 `/media/...`（Vite 會加上 base）；`<a href>` 要用 `%BASE_URL%media/...`，否則部署後會少 `/Nihe/`。
 
@@ -57,6 +57,10 @@ Vite 靜態網站，推到 `main` 後由 GitHub Actions 建置並發布到 https
 - 在 `index.html` 更新 canonical、`og:url`、`og:image` 與店卡 QR 圖外層連結（`a.shop-qr`）。同步更新 `card/index.html` 的 `og:image` 與 README 的顧客頁連結。
 - 用新顧客頁網址重產 `public/media/nihe-qr.png`。在預覽中點首頁店卡 QR 圖，再掃描下載的圖片，兩者都應開啟新的顧客頁。
 - 短網址 `nihe.jakeuj.com` 的轉址設在 Cloudflare 的 `jakeuj.com`，不在 repo：一筆開啟 Proxy 的 `AAAA nihe → 100::`，加上 `http_request_dynamic_redirect` 階段的一條規則，目的地是顧客頁加原路徑。用 `cf rulesets entrypoint get http_request_dynamic_redirect -z jakeuj.com` 查出規則，以 `cf rulesets rules update` 把目的地改成新顧客頁，再確認 `curl -sI https://nihe.jakeuj.com/card/` 的 `Location` 是新顧客頁的 `card/`。新顧客頁若就是 `nihe.jakeuj.com`，改成刪除這條規則與 AAAA 記錄，換上不開 Proxy 的 `CNAME nihe → jakeuj.github.io`。
+
+## 交接給新的維護者
+
+新維護者 fork 這個 repo，用自己的 GitHub Pages 發布，之後靠自己的 AI 代理維護。要貼給對方 AI 的交接 prompt、AI 工具的選擇，以及原作者這邊的收尾，都在 [HANDOFF.md](HANDOFF.md)。
 
 ## 上線前清單
 
