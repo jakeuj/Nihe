@@ -35,7 +35,7 @@ Vite 靜態網站，推到 `main` 後由 GitHub Actions 建置並發布到 https
 1. 依上面的來源與決定修改；新的店主決定同步寫進「店主已決定」並更新日期。
 2. `npm test` 與 `npm run build` 都通過。
 3. 用 `.claude/launch.json` 的 `nihe-dev` 開預覽，網址是 `http://localhost:5173/Nihe/`。手機寬度 375px 時 `document.documentElement.scrollWidth` 等於 `innerWidth`；瀏覽器窗格的手機截圖常被裁切，以量測結果為準。
-4. 使用者同意後 commit、push `main`，等 Pages workflow 成功，再用 `curl` 確認線上頁面出現新內容。deploy 回報找不到、或找到多個 `github-pages` artifact 時，用 `gh workflow run pages.yml` 開一個全新的 run；重跑同一個 run 會累積同名 artifact 而再次失敗。
+4. 在原作者的 `jakeuj/Nihe`，經使用者同意後 commit、push `main`。在店主的版本，推送工作分支，向店主自己的 `main` 開 Pull Request，由店主合併。發布後等 Pages workflow 成功，再用 `curl` 確認線上頁面出現新內容。deploy 回報找不到、或找到多個 `github-pages` artifact 時，用 `gh workflow run pages.yml` 開一個全新的 run；重跑同一個 run 會累積同名 artifact 而再次失敗。
 
 路徑寫法：`<img src>` 用 `/media/...`（Vite 會加上 base）；`<a href>` 要用 `%BASE_URL%media/...`，否則部署後會少 `/Nihe/`。
 
@@ -60,7 +60,7 @@ Vite 靜態網站，推到 `main` 後由 GitHub Actions 建置並發布到 https
 
 ## 交接給新的維護者
 
-新維護者 fork 這個 repo，用自己的 GitHub Pages 發布，之後靠自己的 AI 代理維護。要貼給對方 AI 的交接 prompt、AI 工具的選擇，以及原作者這邊的收尾，都在 [HANDOFF.md](HANDOFF.md)。
+店主接手或換 AI 時，先讀 [HANDOFF.md](HANDOFF.md)，核對店主的專案、目前進度和寫入權限，只補缺少的步驟。給店主的[兩則 LINE 訊息](HANDOFF.md#line)可直接複製，第二則會請 AI 讀取完整指南。
 
 ## 上線前清單
 

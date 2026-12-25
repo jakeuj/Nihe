@@ -7,6 +7,8 @@
 
 ## 開發與維護
 
+店主第一次接手或換 AI 協助維護時，請先讀[網站交接指南](.claude/skills/nihe/HANDOFF.md)。指南涵蓋 Muse、ChatGPT（Codex）和 Claude Code，文末有可直接貼給 AI 的短訊息。
+
 使用 Node.js 24，先執行 `npm ci`，再執行 `npm run dev`，開啟終端機顯示的 `/Nihe/` 網址。使用 `npm test` 驗證卡片格式與截止日，使用 `npm run build` 產生 `dist/`。推送至 `main` 後，GitHub Actions 會建置並發布 GitHub Pages。
 
 短網址 [nihe.jakeuj.com](https://nihe.jakeuj.com/) 會轉到顧客頁並保留路徑，例如 `nihe.jakeuj.com/card/` 會開啟 `/Nihe/card/`。轉址設在 Cloudflare 的 `jakeuj.com`（一筆開啟 Proxy 的 `nihe` DNS 記錄與一條 Redirect Rule），不在這個 repo；更換顧客頁網址時要一併修改。

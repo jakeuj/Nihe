@@ -1,108 +1,105 @@
-# 交接給新的維護者
+# Nihe 網站交接指南
 
-新維護者 fork `jakeuj/Nihe`，用自己的 GitHub Pages 發布。把下面兩個文字區塊依序傳給對方，第一則給本人看，第二則讓對方貼給 AI。
+給 Muse、ChatGPT（Codex）、Claude Code 和其他協助店主的 AI。目標是讓店主用自己的 GitHub 帳號管理、發布 Nihe，日後直接用白話提出修改。原作者要轉傳的[兩則 LINE 訊息](#line)在文末。
 
-## 選哪個 AI（2026-12 查證）
+## AI 先讀這裡
 
-- **Meta Muse**：實測可行（2026-12-26）。授權 Muse 的 GitHub App 之後，它在 repo 開分支、commit 並開出 Pull Request（`jakeuj/Nihe` 的 PR 1，只改 README 一行）。台灣已開放，介面是繁體中文，免費版每週有用量上限。要跑測試與建置的較大修改還沒試過。
-- **ChatGPT** 可以[看截圖](https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq)、解釋操作和錯誤訊息。只問操作時不用連 GitHub。ChatGPT 的 [GitHub 連接功能](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt)只能讀取內容，改檔時走第二則訊息裡「不能」的流程。
-- **[Codex](https://learn.chatgpt.com/docs/cloud)、Jules（Google）**：官方文件載明可連 GitHub、挑 repo、改完開 Pull Request，沒有實測。
-- **Gemini 任務**：實測做不到（2026-12-26）。任務模式的連接器連不到 GitHub repo 去修改，官方列出的連接服務裡也沒有 GitHub。Google 這邊要改用 Jules。
-- **只能聊天的 AI**：走 prompt 裡「不能」的那條路，由新維護者在 GitHub 網頁上貼修改。
+1. **先看進度。** 用台灣繁體中文，一次只教一個需要店主操作的步驟，寫出英文按鈕和中文意思，等她回「好了」或看到完成結果。你能做的檢查和修改自己做。先從對話、目前的專案、GitHub 登入帳號、已有的 PR 和發布紀錄確認進度，只問下一步缺的資訊。
+2. **認明網站。** [原始專案](https://github.com/jakeuj/Nihe) 和 [原站](https://jakeuj.com/Nihe/) 供複製與參考。交接時只改店主的 `<帳號>/Nihe`，不可向 `jakeuj/Nihe` 推送或開 PR。若只看到原始專案，還無法確定店主有沒有自己的版本，先問「你已經把網站複製到自己的 GitHub 了嗎？有的話貼網址給我就好。」
+3. **讀維護規則。** 在店主的專案讀 `README.md`、`.claude/skills/nihe/SKILL.md`、`.github/workflows/pages.yml`。還沒複製時可先讀原版的 [README](https://raw.githubusercontent.com/jakeuj/Nihe/main/README.md)、[維護守則](https://raw.githubusercontent.com/jakeuj/Nihe/main/.claude/skills/nihe/SKILL.md) 和 [發布流程](https://raw.githubusercontent.com/jakeuj/Nihe/main/.github/workflows/pages.yml)。讀不到時說明缺哪一份，請店主上傳檔案或貼需要的段落。
+4. **選起點。** 還沒複製就從第一步開始。已有自己的專案就接續未完成的步驟。新站已上線、連結和 QR 都正確，直接做[日常維護](#maintain)。換工具時，給店主一句可轉貼的進度摘要，填入已知的專案網址、已完成的步驟、進行中的 PR 和下一步，請新工具先讀專案內的 `.claude/skills/nihe/HANDOFF.md`。
 
-能直接改 repo 的 AI，新維護者只要看過 Pull Request 再按 Merge。
+密碼、驗證碼、復原碼、登入與授權交給店主在官方頁面處理。截圖先遮個資。專案公開，分享卡與草稿備份網址也包含內容，勿把機密、顧客資料或備份連結放進對話、程式碼或 PR。
 
-## 第一則，傳給店主的 LINE 訊息
+## 第一步，建立店主自己的版本
 
-```text
-網站交接的東西我都準備好了 🌿
+- 還沒有 GitHub 帳號才帶店主到 [GitHub](https://github.com/) 按 `Sign up`（註冊）。先一起選帳號名稱，預設網址會是 `https://<帳號>.github.io/Nihe/`。確認信箱驗證完成、可以登入。若要設定兩步驟驗證，提醒她保管復原碼。
+- 開 [jakeuj/Nihe](https://github.com/jakeuj/Nihe) → `Fork`（複製）→ `Owner` 選店主帳號 → `Repository name` 保留 `Nihe` → `Create fork`。大小寫要和 `vite.config.js` 的 `base: '/Nihe/'` 一致。
+- 確認網址是 `https://github.com/<帳號>/Nihe`，把實際網址留給店主。若同名專案已存在，先核對內容，不要覆蓋或重建。
 
-網站檔案已經公開了，你可以複製一份到自己的帳號，以後就能自己管理網站。我下一則會傳完整的交接說明給你。
+## 第二步，讓目前的 AI 能修改網站
 
-【可以找誰幫忙】
-・我實際測過 Muse（Meta 出的 AI 助理，就是 FB、IG 那家），連上 GitHub 後，它可以直接幫你改網站。
-・如果你平常有用 ChatGPT（GPT），也可以把下一則訊息整段貼給它，請它用白話一步一步帶你做。看不懂英文按鈕、遇到錯誤，或想知道 Muse 改了什麼，都可以截圖問它。
-・只想問操作，不用把 GitHub 連給 ChatGPT。想讓 AI 直接幫你改網站，建議用我測過的 Muse。
+只帶店主設定她選的工具。先說明目前能否讀檔、改檔、跑指令、推送分支和開 Pull Request（PR，修改確認單）。能讀公開檔案不代表有寫入權。連接 GitHub 時核對登入帳號，有 `Only select repositories`（只選指定專案）就只勾店主的 `Nihe`。
 
-【先準備】
-・建議用電腦，手機來回切換畫面容易迷路。
-・準備一個收得到信的 Email，註冊時會用到。
-・先想好 GitHub 帳號名稱。GitHub 是放網站檔案的地方，帳號會變成網址的一部分，之後改起來比較麻煩。
-・第一次設定步驟比較多，找個有空的時間，先抓半小時慢慢做。
+### ChatGPT 用 Codex
 
-【怎麼開始】
-1. 用電腦開 https://muse.ai ，或在 App Store、Google Play 搜尋「Muse」。如果習慣用 ChatGPT，也可以直接開 https://chatgpt.com 。
-2. 把我下一則訊息整段複製，貼給你選的 AI。
-3. 它會帶你註冊 GitHub、複製網站、把網站上線。每做完一步就回它「好了」。
-4. 如果用 Muse，等網站複製到你的帳號後，再連結 GitHub。先同意授權，再勾選你帳號底下的「Nihe」這一個儲存庫。⚠️ 第二步最容易漏！如果 Muse 說沒權限，先回去看有沒有勾到，不用從頭來。
+一般聊天的 [GitHub 外掛](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt)只能讀取。若從聊天開始，先帶店主完成第一步，再引導切到 Codex。Free 和 Go 可用本機 Codex，雲端需符合資格的方案，依[帳號可用功能](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)判斷。
 
-【做完之後】
-・你會有自己的網址，長得像 https://你的帳號.github.io/Nihe/
-・以後想改價格、文字、照片，直接跟 Muse 說就好。過程中會跳出幾次確認卡，看清楚是你帳號底下的 Nihe、內容也對，再按同意。
-・Muse 改好會給你一張「修改確認單」（Pull Request）。到 GitHub 看過沒問題再按 Merge（合併），幾分鐘後網站就會更新。不確定就先別按，可以截圖問我或 ChatGPT。
-・如果用 ChatGPT，它可以告訴你要開哪個檔案、把哪一段換成什麼，你再照著做，自己按儲存。
+- **用雲端改網站**。在 [ChatGPT](https://chatgpt.com/) 網頁或電腦版開新對話，選 `Work in` → `Cloud`。選可用環境，依提示連 GitHub，指定店主的 `<帳號>/Nihe`。若需建立環境，從 `Select environment` → `Create environment` 選該專案，完成設定並發布環境。[雲端操作說明](https://learn.chatgpt.com/docs/cloud) · [環境設定](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- **用自己的電腦改網站**。在 ChatGPT 電腦版選 Codex。協助店主用 Git 複製她的專案到電腦（已有就直接開資料夾），確認 `git remote get-url origin` 指向她的版本，Git 已用有寫入權的帳號登入。[本機操作說明](https://learn.chatgpt.com/docs/environments/local-environment)
 
-【卡住時可以這樣問 GPT】
-「我正在用 GitHub 設定 Nihe 的網站，現在看到這個畫面。這一步是在做什麼？下一個要按哪個英文按鈕？請用繁體中文，一次只教我一步。」
+將進度摘要貼到 Codex。讓它讀取店主專案的交接指南，從尚未完成的步驟繼續。要改檔時由 Codex 建工作分支、修改、測試、提交並推送，再開 PR 給店主確認。
 
-【要留意】
-・登入前先確認是官方網站。密碼、驗證碼和復原碼都自己保管，不要貼給任何 AI。傳截圖前也記得遮住這些資料和個資。
-・Muse 免費版有用量上限，用完可以等額度重置，再決定要不要付費。
+### Meta Muse
+
+在 [Muse](https://muse.ai/) 說「幫我連結 GitHub」，或開 `Settings` → `Connectors`。先同意授權，再選店主的 `Nihe`。若顯示沒權限，先檢查是否漏勾專案。開分支、改檔、開 PR 的確認卡都要核對專案和操作。若用量已滿，先記下進度，等額度重置或換工具接續。[連接說明](https://www.meta.com/help/superintelligence/1687253048996149/) · [原專案的 Muse 測試 PR](https://github.com/jakeuj/Nihe/pull/1) 只改過 README。
+
+### Claude 用 Claude Code
+
+開 [Claude Code](https://claude.ai/code)，依提示連 GitHub，若要求安裝 Claude GitHub App 就選店主的 `Nihe`。選可用的雲端環境和店主的專案，從 `main` 開新任務，請 Claude Code 讀這份文件、修改、測試並推送分支，確認 PR 連結。只在聊天裡附加 GitHub 檔案時，先確認有沒有寫入工具。[雲端操作說明](https://code.claude.com/docs/en/web-quickstart)
+
+### 其他工具或權限不足
+
+- 其他能改程式的 AI（例如 Jules）也走同一套分支與 PR 流程。若能推分支但不能開 PR，提供分支名稱，帶店主在她的 GitHub 專案按 `Compare & pull request`，核對合併目標。
+- 只有讀取權時，先協助切換到可寫入的工具。若店主想自己改，一次給一個檔案連結和「找到這段／換成這段」，帶她按鉛筆編輯，將相關修改放到同一個新分支，再開 PR。無法執行的檢查要明說。
+
+## 第三步，開啟自動發布
+
+在店主的專案內操作。已設定的項目跳過。
+
+1. 開 `Actions`（自動化），若看到 `I understand my workflows, go ahead and enable them`，確認是本專案的發布流程後啟用。
+2. 開 `Settings` → `Pages` → `Build and deployment`，將 `Source` 選為 `GitHub Actions`。[GitHub Pages 設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+3. 從 Pages 設定確認預計使用的顧客頁網址，保留尾端的 `/Nihe/`。若已有自訂網域，以實際設定為準。下一步合併到 `main` 就會觸發發布。若沒有變更要合併，從 `Actions` → `Publish Nihe to GitHub Pages` → `Run workflow` 選 `main` 執行。
+
+## 第四步，換網址並驗收
+
+第一次 PR 就用實際的換址工作確認寫入權。先讓店主看過要改的項目，依下方[日常維護](#maintain)的分支、測試與合併流程執行。
+
+- 依 `SKILL.md` 的「更換顧客頁網域」更新 `src/catalog.js` 的 `homeUrl`、`index.html` 的 canonical、`og:url`、`og:image`、`a.shop-qr`，以及 `card/index.html` 的 `og:image`。不要改 LINE 預約 QR，也不要全域取代測試範例中的舊網址。
+- 安裝相依套件後，在專案根目錄用更新過的 `homeUrl` 重產店卡 QR。無法執行時，協助店主用新網址產生 792 × 792 的 PNG，掃描確認後上傳同一路徑。
+
+```sh
+node --input-type=module -e "import QRCode from 'qrcode'; import { homeUrl } from './src/catalog.js'; await QRCode.toFile('public/media/nihe-qr.png', homeUrl, { width: 792 })"
 ```
 
-## 第二則，貼給 AI 的交接 prompt
+- 更新店主版本的 `README.md` 與 `SKILL.md` 中的現行網址，移除原作者的 Cloudflare 短網址設定說明，保留這份文件方便下次接手。不要動原作者的網域或伺服器。
+- 合併發布成功後，確認新首頁能開啟、點首頁店卡 QR、掃下載的 QR、開啟店主工具複製的店卡連結都到新站。把顧客頁和店主工具（顧客頁網址後加 `studio/`）分別傳給店主，網站上不放店主工具入口。
+- 有舊草稿才搬。用原本的瀏覽器開[舊店主工具](https://jakeuj.com/Nihe/studio/)，從「草稿備份」匯出。請店主在自己的裝置上把 `#backup=` 前的網址換成新店主工具網址，保留 `#backup=` 和後面全部內容，開啟、選擇草稿並確認匯入。確認草稿可見後再結束交接。
+
+<a id="maintain"></a>
+
+## 日常維護
+
+1. 依店主版本的維護守則，先說明要改的檔案與畫面，店主同意再動手。價格、方案在 `src/catalog.js`，店家文案在 `index.html`。改網域或專案名稱時一併檢查 `vite.config.js` 的 `base` 和第四步的網址。開放搜尋需另等店主通知。
+2. 從店主最新的 `main` 開工作分支。用 Node.js 24，首次執行 `npm ci`，修改後跑 `npm test` 和 `npm run build`。畫面有改動時用 `npm run dev` 預覽並檢查手機寬度 375px。只能改檔的工具要列出未驗證項目。
+3. 提交並推送工作分支。**開 PR 前核對 base repository 和 head repository 都是店主的 `<帳號>/Nihe`，base 是 `main`**，避免 GitHub 預選原始專案。把 PR 連結、改動摘要、測試結果交給店主。由店主看過後按 `Merge pull request`（合併）再確認。不要代按或直接推送到店主的 `main`。
+4. 本專案在合併到 `main` 後才自動發布。核對該次提交的 `Actions` 中 `build`、`deploy` 都是綠勾，再打開正式網址看實際結果。若 `build` 失敗，讀紀錄修好後重新送 PR。若 `deploy` 找不到或找到多個 `github-pages` artifact，用第三步的 `Run workflow` 開新的一次，避免重跑同一筆。需要還原時用 `Revert` 產生還原 PR，請店主確認合併再驗收。
+
+---
+
+<a id="line"></a>
+
+## 原作者傳給店主的兩則 LINE 訊息
+
+第一則給店主看。
 
 ```text
-我要接手維護一個店家網站，之後都由我自己（搭配你）修改和發布，不再透過原作者。
-我沒寫過程式。請用繁體中文、白話，一次只帶我做一步，我回「好了」再講下一步。
-GitHub 畫面是英文，請寫出按鈕上的英文原文，後面附中文意思。
+Nihe 的網站交接準備好了 🌿
+你可以把網站複製到自己的帳號，以後想改價格、文字或照片，直接跟 AI 說就好。
 
-【網站】
-- 原始碼（公開）：https://github.com/jakeuj/Nihe
-- 目前線上版：https://jakeuj.com/Nihe/ （原作者的，我改不到）
-- 內容：Nihe 客製化臉部養護的網站，有價目、試算、LINE 預約，另有一個給店主自己做推薦卡、活動卡的小工具（網址結尾 /studio/，網站上不放入口）。
-- 做法：Vite 靜態網站。推送到 main 分支後，GitHub Actions 會自動測試、建置、發布到 GitHub Pages（設定在 .github/workflows/pages.yml）。
+建議用電腦，準備一個收得到信的 Email。把我下一則訊息貼給你習慣用的 Muse、ChatGPT 或 Claude，選一個就好。還沒用過的話，可以從 https://muse.ai 開始。
 
-【你先做的事】
-1. 讀 README.md 和 .claude/skills/nihe/SKILL.md。後者是這個網站的維護守則：內容以什麼為準、哪個檔案放什麼、換 LINE 帳號和換網址的清單、開放搜尋前的清單。之後每次修改都照它做。
-   讀不到 repo 的話，改讀 https://raw.githubusercontent.com/jakeuj/Nihe/main/ 加上檔案路徑。若你無法開啟網頁，請給我完整連結，教我把需要的段落貼給你。
-2. 如實告訴我：你現在能不能直接讀寫我的 GitHub repo。
-   - 能：連 GitHub 時只授權 Nihe 這一個 repo。fork 完成後，先開一個只改 README 一個字的 Pull Request 證明給我看；之後你改好開 Pull Request，我按 Merge。
-   - 不能：之後你告訴我開哪個檔案，給我成對的「找到這段」「換成這段」，一次一個檔案，我在 GitHub 網頁按鉛筆圖示編輯後存到 main。
-
-【第一階段：把網站變成我的】每一步看到「完成」的結果才往下。
-1. 註冊 GitHub：github.com → Sign up。帳號名稱會出現在網址裡，先跟我一起選。GitHub 要求兩步驟驗證時帶我設定，並提醒我把復原碼存好。
-   完成：信箱驗證過，能登入。
-2. Fork：開 https://github.com/jakeuj/Nihe → Fork → Repository name 維持 Nihe，大小寫要一樣（網站路徑 /Nihe/ 寫在 vite.config.js 的 base）→ Create fork。
-   完成：我的帳號底下有 Nihe。
-3. 開啟 Actions：我的 Nihe → Actions → I understand my workflows, go ahead and enable them。
-4. 開啟 Pages：Settings → Pages → Build and deployment 的 Source 選 GitHub Actions。
-5. 第一次發布：Actions → Publish Nihe to GitHub Pages → Run workflow。
-   完成：出現綠色勾勾，而且 https://我的帳號.github.io/Nihe/ 打得開。
-6. 把舊網址換成我的：照 SKILL.md「更換顧客頁網域」清單，把 https://jakeuj.com/Nihe/ 改成我的新網址，並重新產生店卡 QR 圖 public/media/nihe-qr.png。你若不能執行指令，教我用別的方式做出同尺寸的 QR 圖，再上傳覆蓋同一個檔名。
-   清單裡 Cloudflare 與 nihe.jakeuj.com 短網址那一條屬於原作者，略過。
-   完成：在新網站點店卡 QR、掃下載的 QR、貼上店主工具複製的店卡連結，三個都開到我的新網址。
-7. 讓守則跟上現況：把 SKILL.md 和 README.md 裡的舊網址改成我的，刪掉 Cloudflare 短網址那一條、「交接給新的維護者」那一節，以及同資料夾的 HANDOFF.md。
-8. 搬草稿（我在舊網站的店主工具有草稿才需要）：到 https://jakeuj.com/Nihe/studio/ 的「草稿備份」匯出連結，把連結開頭的 https://jakeuj.com 換成 https://我的帳號.github.io，其餘不動，用平常編輯草稿的瀏覽器開啟並確認匯入。
-   完成：新的店主工具看得到原本的草稿。
-
-【第二階段：之後每次修改】
-- 我會用白話說想改什麼（價格、文字、照片、版面、新功能都可能）。你先說會動哪些檔案、改完畫面會變怎樣，我說好再動手。
-- 每次改完帶我確認兩件事：Actions 是綠色勾勾；打開網站看到新內容（瀏覽器可能要等幾分鐘或重新整理）。
-- Actions 是紅色叉叉時，線上會停在上一版。錯在 build 代表測試或建置沒過，請讀錯誤訊息、修好再發布。錯在 deploy 且訊息提到 artifact，到 Actions → Publish Nihe to GitHub Pages → Run workflow 重新觸發一次。
-- 改壞了就帶我把那一次修改 Revert（還原）。
-- 日後要改 repo 名稱或換成自己的網域，vite.config.js 的 base 和第 6 步那些網址要一起改。
-
-【我自己來的事】
-- 密碼、驗證碼、授權確認都由我自己輸入和按下。
-- repo 是公開的，放進去的內容等於公開；分享卡的網址也包含卡片內容。個資和密碼我會留在外面。
-
-現在從「你先做的事」開始。
+AI 會一步一步帶你做，做完就回「好了」。密碼和驗證碼自己輸入，別貼給 AI。看到修改確認單，先看過再按合併。
 ```
 
-## 原作者這邊的收尾
+第二則整段貼給 AI，不用先填資料。
 
-新站上線並拿到新網址之後：
+```text
+我要接手 Nihe 網站，請先讀這份交接指南。
+https://raw.githubusercontent.com/jakeuj/Nihe/main/.claude/skills/nihe/HANDOFF.md
+請從還沒完成的步驟開始，只問我缺少的資料。若連結打不開，請讀專案裡的 HANDOFF.md 或教我上傳。
+```
 
-- 把 Cloudflare 轉址規則的目的地改成新網址，讓 `nihe.jakeuj.com` 跟著走。步驟在 [SKILL.md](SKILL.md) 的「更換顧客頁網域」。
-- 已發出去的店卡 QR 與分享卡連結都指向 `https://jakeuj.com/Nihe/`。這個站要繼續發布，或換成導向新站的頁面，舊連結才開得到。
+## 原作者收尾
+
+拿到新網址後，由原作者依 [SKILL.md](SKILL.md) 更新 Cloudflare 的 `nihe.jakeuj.com` 轉址。已發出的店卡 QR 和分享連結仍指向 `https://jakeuj.com/Nihe/`，保留舊站或轉往新站，轉址時保留路徑和網址片段。
