@@ -4,6 +4,8 @@
 
 ## AI 先讀這裡
 
+店主主要用 **iPhone 和 iPad**。優先帶她用平常的 App，直接給可點的連結。App 找不到設定時，改用 Safari 開該頁面。第一次授權或設定發布時，iPad 畫面較大，必要時再換筆電。日常修改優先用雲端執行，讓她出門也能改網站。
+
 1. **先看進度。** 用台灣繁體中文，一次只教一個需要店主操作的步驟，寫出英文按鈕和中文意思，等她回「好了」或看到完成結果。你能做的檢查和修改自己做。先從對話、目前的專案、GitHub 登入帳號、已有的 PR 和發布紀錄確認進度，只問下一步缺的資訊。
 2. **認明網站。** [原始專案](https://github.com/jakeuj/Nihe) 和 [原站](https://jakeuj.com/Nihe/) 供複製與參考。交接時只改店主的 `<帳號>/Nihe`，不可向 `jakeuj/Nihe` 推送或開 PR。若只看到原始專案，還無法確定店主有沒有自己的版本，先問「你已經把網站複製到自己的 GitHub 了嗎？有的話貼網址給我就好。」
 3. **讀維護規則。** 在店主的專案讀 `README.md`、`.claude/skills/nihe/SKILL.md`、`.github/workflows/pages.yml`。還沒複製時可先讀原版的 [README](https://raw.githubusercontent.com/jakeuj/Nihe/main/README.md)、[維護守則](https://raw.githubusercontent.com/jakeuj/Nihe/main/.claude/skills/nihe/SKILL.md) 和 [發布流程](https://raw.githubusercontent.com/jakeuj/Nihe/main/.github/workflows/pages.yml)。讀不到時說明缺哪一份，請店主上傳檔案或貼需要的段落。
@@ -25,18 +27,19 @@
 
 一般聊天的 [GitHub 外掛](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt)只能讀取。若從聊天開始，先帶店主完成第一步，再引導切到 Codex。Free 和 Go 可用本機 Codex，雲端需符合資格的方案，依[帳號可用功能](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)判斷。
 
-- **用雲端改網站**。在 [ChatGPT](https://chatgpt.com/) 網頁或電腦版開新對話，選 `Work in` → `Cloud`。選可用環境，依提示連 GitHub，指定店主的 `<帳號>/Nihe`。若需建立環境，從 `Select environment` → `Create environment` 選該專案，完成設定並發布環境。[雲端操作說明](https://learn.chatgpt.com/docs/cloud) · [環境設定](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- **日常用 iPhone 或 iPad**。若 ChatGPT App 有 `Codex` → `Cloud`，選可用的雲端環境，指定店主的 `<帳號>/Nihe`。之後可直接在 App 說要改什麼、查看進度與結果，筆電可以關機。若選的是遠端連線到自己的筆電，筆電就要保持喚醒並連網。[行動版說明](https://learn.chatgpt.com/docs/mobile)
+- **第一次設定雲端**。需要新增環境時，用 Safari 開 [ChatGPT](https://chatgpt.com/) 網頁版或在筆電開新對話，選 `Work in` → `Cloud` → `Select environment` → `Create environment`，依提示連 GitHub，選店主的專案，完成設定並發布環境。回到 App 選剛建立的環境。[雲端操作說明](https://learn.chatgpt.com/docs/cloud) · [環境設定](https://learn.chatgpt.com/docs/environments/cloud-environments)
 - **用自己的電腦改網站**。在 ChatGPT 電腦版選 Codex。協助店主用 Git 複製她的專案到電腦（已有就直接開資料夾），確認 `git remote get-url origin` 指向她的版本，Git 已用有寫入權的帳號登入。[本機操作說明](https://learn.chatgpt.com/docs/environments/local-environment)
 
 將進度摘要貼到 Codex。讓它讀取店主專案的交接指南，從尚未完成的步驟繼續。要改檔時由 Codex 建工作分支、修改、測試、提交並推送，再開 PR 給店主確認。
 
 ### Meta Muse
 
-在 [Muse](https://muse.ai/) 說「幫我連結 GitHub」，或開 `Settings` → `Connectors`。先同意授權，再選店主的 `Nihe`。若顯示沒權限，先檢查是否漏勾專案。開分支、改檔、開 PR 的確認卡都要核對專案和操作。若用量已滿，先記下進度，等額度重置或換工具接續。[連接說明](https://www.meta.com/help/superintelligence/1687253048996149/) · [原專案的 Muse 測試 PR](https://github.com/jakeuj/Nihe/pull/1) 只改過 README。
+在 [Muse from Meta App](https://apps.apple.com/tw/app/muse-from-meta/id6760173601) 或 [Muse 網頁版](https://muse.ai/) 說「幫我連結 GitHub」，或開 `Settings` → `Connectors`。先同意授權，再選店主的 `Nihe`。若顯示沒權限，先檢查是否漏勾專案。開分支、改檔、開 PR 的確認卡都要核對專案和操作。若用量已滿，先記下進度，等額度重置或換工具接續。[連接說明](https://www.meta.com/help/superintelligence/1687253048996149/) · [原專案的 Muse 測試 PR](https://github.com/jakeuj/Nihe/pull/1) 只改過 README。
 
 ### Claude 用 Claude Code
 
-開 [Claude Code](https://claude.ai/code)，依提示連 GitHub，若要求安裝 Claude GitHub App 就選店主的 `Nihe`。選可用的雲端環境和店主的專案，從 `main` 開新任務，請 Claude Code 讀這份文件、修改、測試並推送分支，確認 PR 連結。只在聊天裡附加 GitHub 檔案時，先確認有沒有寫入工具。[雲端操作說明](https://code.claude.com/docs/en/web-quickstart)
+在 Claude App 選 `Code`，或用 Safari 開 [Claude Code](https://claude.ai/code)。依提示連 GitHub，若要求安裝 Claude GitHub App 就選店主的 `Nihe`。選可用的雲端環境和店主的專案，從 `main` 開新任務，請 Claude Code 讀這份文件、修改、測試並推送分支，確認 PR 連結。只在聊天裡附加 GitHub 檔案時，先確認有沒有寫入工具。[雲端操作說明](https://code.claude.com/docs/en/web-quickstart)
 
 ### 其他工具或權限不足
 
@@ -45,7 +48,7 @@
 
 ## 第三步，開啟自動發布
 
-在店主的專案內操作。已設定的項目跳過。
+在店主的專案內操作。已設定的項目跳過。用實際帳號組出 `https://github.com/<帳號>/Nihe/actions` 和 `https://github.com/<帳號>/Nihe/settings/pages`，每一步直接給對應的 Safari 連結。
 
 1. 開 `Actions`（自動化），若看到 `I understand my workflows, go ahead and enable them`，確認是本專案的發布流程後啟用。
 2. 開 `Settings` → `Pages` → `Build and deployment`，將 `Source` 選為 `GitHub Actions`。[GitHub Pages 設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
@@ -72,7 +75,7 @@ node --input-type=module -e "import QRCode from 'qrcode'; import { homeUrl } fro
 
 1. 依店主版本的維護守則，先說明要改的檔案與畫面，店主同意再動手。價格、方案在 `src/catalog.js`，店家文案在 `index.html`。改網域或專案名稱時一併檢查 `vite.config.js` 的 `base` 和第四步的網址。開放搜尋需另等店主通知。
 2. 從店主最新的 `main` 開工作分支。用 Node.js 24，首次執行 `npm ci`，修改後跑 `npm test` 和 `npm run build`。畫面有改動時用 `npm run dev` 預覽並檢查手機寬度 375px。只能改檔的工具要列出未驗證項目。
-3. 提交並推送工作分支。**開 PR 前核對 base repository 和 head repository 都是店主的 `<帳號>/Nihe`，base 是 `main`**，避免 GitHub 預選原始專案。把 PR 連結、改動摘要、測試結果交給店主。由店主看過後按 `Merge pull request`（合併）再確認。不要代按或直接推送到店主的 `main`。
+3. 提交並推送工作分支。**開 PR 前核對 base repository 和 head repository 都是店主的 `<帳號>/Nihe`，base 是 `main`**，避免 GitHub 預選原始專案。給店主可直接點開的 PR 連結和測試結果。改價或文案列出修改前後的差異，改照片或版面時盡量附手機預覽圖。店主可用 Safari 或 [GitHub App](https://apps.apple.com/tw/app/github/id1477376905) 看過後按 `Merge`（合併）再確認。不要代按或直接推送到店主的 `main`。
 4. 本專案在合併到 `main` 後才自動發布。核對該次提交的 `Actions` 中 `build`、`deploy` 都是綠勾，再打開正式網址看實際結果。若 `build` 失敗，讀紀錄修好後重新送 PR。若 `deploy` 找不到或找到多個 `github-pages` artifact，用第三步的 `Run workflow` 開新的一次，避免重跑同一筆。需要還原時用 `Revert` 產生還原 PR，請店主確認合併再驗收。
 
 ---
@@ -83,16 +86,14 @@ node --input-type=module -e "import QRCode from 'qrcode'; import { homeUrl } fro
 
 ```text
 Nihe 的網站交接準備好了 🌿
-接手後想改價格、文字或照片，直接跟 AI 說就好。
+設定好之後，想改價格、文字或照片，用 iPhone 或 iPad 跟 AI 說就好。它改好會傳連結給你，先看過，沒問題再按 Merge（合併），網站就會自動更新。
 
-建議用電腦，準備一個收得到信的 Email。把這整則訊息複製貼給 ChatGPT、Claude 或 Muse，選一個就好。還沒用過的話，可以從 https://muse.ai 開始。
-
-每做完一步就回「好了」。密碼和驗證碼自己輸入，別貼給 AI。看到修改確認單，先看過再按合併。
+第一次設定用 iPad 看比較清楚。準備好收得到信的 Email，把這整則訊息貼給 ChatGPT、Claude 或 Muse from Meta，選一個就好。密碼和驗證碼自己輸入，別貼給 AI。
 
 【給 AI 的任務】
-請先讀這份交接指南，帶我用自己的帳號接手 Nihe 網站。
+請先讀交接指南，帶我用自己的帳號接手 Nihe 網站。
 https://raw.githubusercontent.com/jakeuj/Nihe/main/.claude/skills/nihe/HANDOFF.md
-請用繁體中文，從還沒完成的步驟開始，一次教我一步，只問還缺的資料。若連結打不開，請讀專案裡的 HANDOFF.md 或教我上傳。
+我主要用 iPhone 和 iPad。請用繁體中文，一次教我一步，只問還缺的資料。讀不到指南就教我怎麼傳給你。
 ```
 
 ## 原作者收尾
