@@ -56,6 +56,7 @@ Vite 靜態網站，推到 `main` 後由 GitHub Actions 建置並發布到 https
 - 更新 `src/catalog.js` 的 `homeUrl`。首頁分享與店主工具複製店卡連結都取用這個值。
 - 在 `index.html` 更新 canonical、`og:url`、`og:image` 與店卡 QR 圖外層連結（`a.shop-qr`）。同步更新 `card/index.html` 的 `og:image` 與 README 的顧客頁連結。
 - 用新顧客頁網址重產 `public/media/nihe-qr.png`。在預覽中點首頁店卡 QR 圖，再掃描下載的圖片，兩者都應開啟新的顧客頁。
+- 短網址 `nihe.jakeuj.com` 的轉址設在 Cloudflare 的 `jakeuj.com`，不在 repo：一筆開啟 Proxy 的 `AAAA nihe → 100::`，加上 `http_request_dynamic_redirect` 階段的一條規則，目的地是顧客頁加原路徑。用 `cf rulesets entrypoint get http_request_dynamic_redirect -z jakeuj.com` 查出規則，以 `cf rulesets rules update` 把目的地改成新顧客頁，再確認 `curl -sI https://nihe.jakeuj.com/card/` 的 `Location` 是新顧客頁的 `card/`。新顧客頁若就是 `nihe.jakeuj.com`，改成刪除這條規則與 AAAA 記錄，換上不開 Proxy 的 `CNAME nihe → jakeuj.github.io`。
 
 ## 上線前清單
 

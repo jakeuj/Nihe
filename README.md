@@ -9,6 +9,8 @@
 
 使用 Node.js 24，先執行 `npm ci`，再執行 `npm run dev`，開啟終端機顯示的 `/Nihe/` 網址。使用 `npm test` 驗證卡片格式與截止日，使用 `npm run build` 產生 `dist/`。推送至 `main` 後，GitHub Actions 會建置並發布 GitHub Pages。
 
+短網址 [nihe.jakeuj.com](https://nihe.jakeuj.com/) 會轉到顧客頁並保留路徑，例如 `nihe.jakeuj.com/card/` 會開啟 `/Nihe/card/`。轉址設在 Cloudflare 的 `jakeuj.com`（一筆開啟 Proxy 的 `nihe` DNS 記錄與一條 Redirect Rule），不在這個 repo；更換顧客頁網址時要一併修改。
+
 主護理、加購及儲值方案集中於 [src/catalog.js](src/catalog.js)，以新版 DM 為準。續約禮、營業時間、預約小叮嚀、店址及 LINE 預約方式位於 [index.html](index.html)；營業時間不固定（店主利用業餘時間接客），網站只寫依預約安排、以 LINE 回覆為準。依店主意願不放 Instagram、Facebook 等社群連結。正式上線時可更新這兩處，並重新檢視頁面的搜尋引擎索引設定。
 
 ## 圖像素材
