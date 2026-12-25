@@ -59,3 +59,9 @@ Composition: centered vertical 4:5 shoulder-up portrait, balanced headroom and b
 ```
 
 </details>
+
+## 授權
+
+程式碼以 [MIT 授權](LICENSE)釋出，可以自由修改並發布自己的版本。
+
+`public/` 裡的圖片與 DM、店名「Nihe」與標誌，以及頁面上的店家資訊（價目、店址、預約方式等）不在 MIT 範圍內，保留給 Nihe 這家店使用。用這份程式碼做其他網站時，請換成自己的名稱、圖片與內容。
